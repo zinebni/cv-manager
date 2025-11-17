@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Manager Pro - Gestion de CVs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div>
+                <h1>CV Manager</h1>
+                <p class="header-subtitle">Gestion centralisée et intelligente de vos candidatures</p>
+            </div>
+            <button class="btn-add" onclick="openModal()">
+                 Ajouter CV
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="filters-section">
+            <input type="text" id="filterName" class="filter-input" placeholder="🔍 Rechercher par nom..." onkeyup="applyFilters()">
+            <select id="filterDomain" class="filter-select" onchange="applyFilters()">
+                <option value="">Tous les domaines</option>
+            </select>
+            <select id="filterStatus" class="filter-select" onchange="applyFilters()">
+                <option value="">Tous les statuts</option>
+                <option value="qualifié">✅ Qualifié</option>
+                <option value="non-qualifié">❌ Non qualifié</option>
+                <option value="en-attente">⏳ En attente</option>
+            </select>
+            <input type="text" id="filterKeywords" class="filter-input" placeholder="🏷️ Filtrer par compétences..." onkeyup="applyFilters()">
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">📄</div>
+                <div>
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Total de CVs</div>
+                </div>
+            </div>
+            <div class="stat-card qualified">
+                <div class="stat-icon">✅</div>
+                <div>
+                    <div class="stat-number" id="qualifiedCount">0</div>
+                    <div class="stat-label">Qualifiés</div>
+                </div>
+            </div>
+            <div class="stat-card pending">
+                <div class="stat-icon">⏳</div>
+                <div>
+                    <div class="stat-number" id="pendingCount">0</div>
+                    <div class="stat-label">En attente</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cvGrid" class="cv-grid"></div>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2> Ajouter un nouveau CV</h2>
+                <button class="btn-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="cvForm" onsubmit="handleAddCV(event)">
+                <div class="form-group">
+                    <label for="nom">👤 Nom du candidat *</label>
+                    <input type="text" id="nom" required placeholder="Ex: Jean Dupont">
+                </div>
+                <div class="form-group">
+                    <label for="domaine">💼 Domaine *</label>
+                    <input type="text" id="domaine" required placeholder="Ex: Développement Web">
+                </div>
+                <div class="form-group">
+                    <label for="keywords">🏷️ Compétences clés (séparées par des virgules) *</label>
+                    <input type="text" id="keywords" required placeholder="Ex: JavaScript, React, Node.js">
+                </div>
+                <div class="form-group">
+                    <label for="cvFile"> Fichier CV (PDF ou Word) *</label>
+                    <div class="file-upload-area" id="uploadArea">
+                        <div style="font-size: 2.5rem; margin-bottom: 0.75rem;">📁</div>
+                        <div class="file-upload-text">Glissez-déposez votre fichier</div>
+                        <div class="file-upload-subtext">ou cliquez pour sélectionner (PDF, DOCX, DOC)</div>
+                    </div>
+                    <input type="file" id="cvFile" accept=".pdf,.doc,.docx" required>
+                    <div id="fileInfo" class="file-info">
+                        <span>✅</span>
+                        <span id="fileInfoText"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="status"> Statut initial</label>
+                    <select id="status">
+                        <option value="en-attente">⏳ En attente</option>
+                        <option value="qualifié">✅ Qualifié</option>
+                        <option value="non-qualifié">❌ Non qualifié</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Ajouter CV</button>
+                    <button type="button" class="btn-cancel" onclick="closeModal()"> Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="main.js" defer></script>
+</body>
+</html>
+
+
